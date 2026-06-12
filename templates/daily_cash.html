@@ -1,0 +1,24 @@
+<h2>💵 每日現金盤點</h2>
+
+<a href="/accounting">⬅ 返回會計系統</a>
+
+<hr>
+
+<form method="post">
+收入：<input name="income"><br>
+支出：<input name="expense"><br>
+<button>計算並儲存</button>
+</form>
+
+<hr>
+
+<h3>紀錄</h3>
+
+{% for r in rows %}
+<div style="border:1px solid #ccc;padding:8px;margin:5px;">
+日期：{{ r.date }}<br>
+收入：{{ r.income }}<br>
+支出：{{ r.expense }}<br>
+餘額：{{ r.balance }}
+</div>
+{% endfor %}

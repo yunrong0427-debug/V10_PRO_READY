@@ -1,0 +1,41 @@
+<h2>👥 員工進階系統</h2>
+
+<p>目前權限：{{ role }}</p>
+
+<!-- 搜尋 -->
+<form method="get">
+<input name="keyword" placeholder="搜尋姓名/編號" value="{{keyword}}">
+<button>搜尋</button>
+</form>
+
+<hr>
+
+<!-- 新增 -->
+<form method="post">
+員工編號：<input name="emp_no"><br>
+姓名：<input name="name"><br>
+電話：<input name="phone"><br>
+狀態：<input name="status"><br>
+<button>新增</button>
+</form>
+
+<hr>
+
+{% for r in rows %}
+<div style="border:1px solid #ccc;padding:10px;margin:10px;">
+
+編號：{{ r.emp_no }}<br>
+姓名：{{ r.name }}<br>
+電話：{{ r.phone }}<br>
+狀態：{{ r.status }}<br>
+
+<br>
+
+<a href="/employee/edit/{{r.id}}">✏️編輯</a>
+
+{% if role == 'admin' %}
+| <a href="/employee/delete/{{r.id}}" onclick="return confirm('刪除？')">🗑刪除</a>
+{% endif %}
+
+</div>
+{% endfor %}
